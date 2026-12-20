@@ -2,6 +2,9 @@
 
 ## 📌 Project Overview
 This project predicts student final marks using Machine Learning. It analyzes study hours, attendance, and previous marks to estimate academic performance.
+## 🌐 Live Demo
+
+[Click here to try the Student Performance Prediction App](https://student-performance-prediction-grq4kvf5ynn46brbbzjclx.streamlit.app/)
 
 ## 🛠️ Technologies Used
 - Python
