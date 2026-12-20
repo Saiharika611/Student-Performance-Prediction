@@ -1,38 +1,40 @@
 # 🎓 Student Performance Prediction Using Machine Learning
 
-## Project Overview
-This project uses Machine Learning to analyze student academic performance and estimate final marks based on study hours, attendance and previous marks.
+## 📌 Project Overview
+This project predicts student final marks using Machine Learning. It analyzes study hours, attendance, and previous marks to estimate academic performance.
 
-## Technologies Used
+## 🛠️ Technologies Used
 - Python
+- Streamlit
 - Pandas
 - NumPy
 - Scikit-learn
-- Streamlit
+- Matplotlib
 
-## Features
-- Student performance analysis
-- Dataset exploration
-- Machine Learning model training
-- Prediction of estimated student marks
-- Interactive Streamlit interface
+## ✨ Features
+- Student dataset analysis
+- Data visualization
+- Random Forest Regression model
+- Student marks prediction
+- Model performance evaluation using MAE and R² Score
+- Interactive dashboard
 
-## Machine Learning Algorithm
-Random Forest Regressor
-
-## Input Features
+## 📊 Input Features
 - Study Hours
 - Attendance
 - Previous Marks
 
-## Project Files
-- `app.py` – Main Streamlit application
+## 🤖 Machine Learning Algorithm
+Random Forest Regressor
+
+## 📁 Project Structure
+- `app.py` – Streamlit application
 - `student_data.csv` – Sample student dataset
-- `requirements.txt` – Python dependencies
+- `requirements.txt` – Required Python libraries
 
-## How to Run
+## 🚀 How to Run
 
-Install the required libraries:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -44,7 +46,10 @@ Run the application:
 streamlit run app.py
 ```
 
-## Developed By
+## 👩‍💻 Developed By
 Sai Harika Jupally  
 B.Tech – CSE (Data Science)  
 Vidya Jyothi Institute of Technology
+
+## 📝 Note
+This project uses a small sample dataset for demonstration and educational purposes. Model performance should be evaluated on a larger, representative dataset before practical use.
