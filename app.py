@@ -1,60 +1,86 @@
 
 import streamlit as st
 import pandas as pd
-import numpy as np
-from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 
 st.set_page_config(page_title="Student Performance Prediction", page_icon="🎓")
 
-st.title("🎓 Student Performance Prediction")
-st.write("Analyze student performance using Machine Learning.")
+st.title("🎓 Student Performance Analytics")
+st.markdown("""
+### Machine Learning Based Student Performance Prediction
+Analyze student academic data, explore trends, and predict final marks
+using a Random Forest Regression model.
+""")
+st.divider()
 
-# Generate sample dataset for demonstration
-np.random.seed(42)
-data = pd.DataFrame({
-    "study_hours": np.random.uniform(1, 10, 200),
-    "attendance": np.random.uniform(50, 100, 200),
-    "previous_marks": np.random.uniform(30, 95, 200)
-})
+# Load dataset
+df = pd.read_csv("student_data.csv")
 
-data["final_marks"] = (
-    data["study_hours"] * 3 +
-    data["attendance"] * 0.25 +
-    data["previous_marks"] * 0.5 +
-    np.random.normal(0, 5, 200)
-).clip(0, 100)
+st.subheader("Student Dataset")
+st.dataframe(df)
+col1, col2, col3 = st.columns(3)
 
-X = data[["study_hours", "attendance", "previous_marks"]]
-y = data["final_marks"]
+col1.metric("Total Students", len(df))
+col2.metric("Average Final Marks", round(df["final_marks"].mean(), 2))
+col3.metric("Average Attendance", round(df["attendance"].mean(), 2))
 
+st.subheader("📊 Dataset Analysis")
+
+st.write("Dataset Summary")
+st.write(df.describe())
+
+st.subheader("Study Hours vs Final Marks")
+st.line_chart(df.set_index("study_hours")["final_marks"])
+
+st.subheader("Attendance vs Final Marks")
+st.scatter_chart(
+    df,
+    x="attendance",
+    y="final_marks"
+)
+
+st.subheader("Previous Marks vs Final Marks")
+st.scatter_chart(
+    df,
+    x="previous_marks",
+    y="final_marks"
+)
+
+
+# Features and target
+X = df[["study_hours", "attendance", "previous_marks"]]
+y = df["final_marks"]
+
+# Train model
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=0.25, random_state=42
 )
 
 model = RandomForestRegressor(random_state=42)
 model.fit(X_train, y_train)
 
+# Model evaluation
 predictions = model.predict(X_test)
 
 st.subheader("Model Performance")
 st.write("Mean Absolute Error:", round(mean_absolute_error(y_test, predictions), 2))
-st.write("R² Score:", round(r2_score(y_test, predictions), 2))
+st.write("R2 Score:", round(r2_score(y_test, predictions), 2))
 
-st.subheader("Predict Student Performance")
+# Prediction section
+st.subheader("Predict Student Marks")
 
-study = st.slider("Study Hours", 1.0, 10.0, 5.0)
-attendance = st.slider("Attendance (%)", 50.0, 100.0, 80.0)
-previous = st.slider("Previous Marks", 30.0, 95.0, 70.0)
+study_hours = st.slider("Study Hours", 1, 10, 5)
+attendance = st.slider("Attendance (%)", 0, 100, 75)
+previous_marks = st.slider("Previous Marks", 0, 100, 70)
 
-if st.button("Predict"):
-    result = model.predict(pd.DataFrame([{
-        "study_hours": study,
-        "attendance": attendance,
-        "previous_marks": previous
-    }]))
-    st.success(f"Estimated marks: {result[0]:.2f}")
-    
-st.subheader("Sample Dataset")
-st.dataframe(data.head(10))
+if st.button("Predict Marks"):
+    new_student = pd.DataFrame({
+        "study_hours": [study_hours],
+        "attendance": [attendance],
+        "previous_marks": [previous_marks]
+    })
+
+    result = model.predict(new_student)
+    st.success(f"Predicted Final Marks: {result[0]:.2f}")
